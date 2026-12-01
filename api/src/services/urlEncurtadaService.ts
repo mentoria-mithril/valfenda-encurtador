@@ -1,9 +1,10 @@
-import { incrementarAcessos, findByCodigo, listarPorUsuario, buscarUrlPorCodigo, salvarUrlEncurtada } from "../repositories/urlEncurtadaRepository.js";
+import { incrementarAcessos, listarPorUsuario, buscarUrlPorCodigo, salvarUrlEncurtada } from "../repositories/urlEncurtadaRepository.js";
 import { ErroDeDominio, NaoEncontrado } from "../errors/DomainError.js"
 import { ambiente } from "../env.js";
 import { randomBytes } from "crypto";
-import { CriarUrlEncurtada } from "../schemas/urlEncurtadaSchema.js";
+import { CriarUrlEncurtada } from "../schemas/urlEncurtadaSchemas.js";
 import QRCode from "qrcode";
+
 
 export type ItemDoHistorico = {
   codigo: string;
@@ -14,18 +15,18 @@ export type ItemDoHistorico = {
 };
 
 
-export async function urlEncurtadaService(codigo: string): Promise<string> {
-    const urlOriginal: string | null = await findByCodigo(codigo);
+export async function buscarUrlOriginal(codigo: string): Promise<string> {
+  const registro = await buscarUrlPorCodigo(codigo);
 
-    if (urlOriginal === null){
-        throw new NaoEncontrado("URL não encontrada");
-    }
+  if (registro === null) {
+    throw new NaoEncontrado("URL não encontrada");
+  }
 
-    await incrementarAcessos(codigo);
-    return urlOriginal;
+  await incrementarAcessos(codigo);
+  return registro.urlOriginal;
 }
-// Histórico de quem está logado. O filtro por usuário mora no repositório e
-// recebe o id que veio do token — nunca um id escolhido pelo cliente.
+
+
 export async function listarHistorico(usuarioId: string | undefined): Promise<ItemDoHistorico[]> {
   if(!usuarioId) throw new ErroDeDominio("Id do usuário inválido", 409);
   const urls = await listarPorUsuario(usuarioId);
