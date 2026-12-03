@@ -8,4 +8,5 @@ export const urlEncurtadaRotas = Router();
 // Fatia D — histórico de quem está logado.
 urlEncurtadaRotas.get("/", autenticar, obterHistorico);
 
+// Fatia B — encurtar.
 urlEncurtadaRotas.post("/", autenticar, criarUrl);
