@@ -4,8 +4,6 @@ import { criarUrlEncurtada } from "../services/urlService.js";
 
 export async function criarUrl(req: Request, res: Response) {
   const dados = criarUrlEncurtadaEsquema.parse(req.body);
-  // Sem login por enquanto: a URL fica sem dono (usuario_id nulo).
-  // Quando a fatia A entregar o login, passar o id do token aqui.
   const urlCriada = await criarUrlEncurtada(dados, req.userId);
 
   res.status(201).json({
