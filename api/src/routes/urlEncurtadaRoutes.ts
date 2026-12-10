@@ -9,4 +9,4 @@ export const urlEncurtadaRotas = Router();
 urlEncurtadaRotas.get("/", autenticar, obterHistorico);
 
 // Fatia B — encurtar. Público: não usa `autenticar`.
-urlEncurtadaRotas.post("/", criarUrl);
+urlEncurtadaRotas.post("/", autenticar, criarUrl);

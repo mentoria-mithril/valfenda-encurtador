@@ -5,7 +5,7 @@ import { urlEncurtadaParamsSchema, criarUrlEncurtadaEsquema } from "../schemas/u
 
 export async function criarUrl(req: Request, res: Response) {
   const dados = criarUrlEncurtadaEsquema.parse(req.body);
-  const urlCriada = await criarUrlEncurtada(dados);
+  const urlCriada = await criarUrlEncurtada(dados, req.userId!);
 
   res.status(201).json({
     codigo: urlCriada.codigo,

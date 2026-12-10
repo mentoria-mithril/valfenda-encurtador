@@ -6,6 +6,7 @@ import { CriarUrlEncurtada } from "../schemas/urlEncurtadaSchemas.js";
 import QRCode from "qrcode";
 
 
+
 export type ItemDoHistorico = {
   codigo: string;
   url_original: string;
@@ -14,6 +15,9 @@ export type ItemDoHistorico = {
   dt_criacao: string;
 };
 
+function linkUrlEncurtada(codigo: string){
+  return `${ambiente.urlBase}/${codigo}`
+}
 
 export async function buscarUrlOriginal(codigo: string): Promise<string> {
   const registro = await buscarUrlPorCodigo(codigo);
@@ -27,15 +31,14 @@ export async function buscarUrlOriginal(codigo: string): Promise<string> {
 }
 
 
-export async function listarHistorico(usuarioId: string | undefined): Promise<ItemDoHistorico[]> {
-  if(!usuarioId) throw new ErroDeDominio("Id do usuário inválido", 409);
+export async function listarHistorico(usuarioId?: string): Promise<ItemDoHistorico[]> {
+  if(!usuarioId) throw new ErroDeDominio("Id do usuário inválido", 401);
   const urls = await listarPorUsuario(usuarioId);
 
-  return urls.map((url: { codigo: any; urlOriginal: any; qtdAcessos: any; dtCriacao: { toISOString: () => any; }; }) => ({
+  return urls.map((url: { codigo: string; urlOriginal: string; qtdAcessos: number; dtCriacao: { toISOString: () => string; }; }) => ({
     codigo: url.codigo,
     url_original: url.urlOriginal,
-    // O link curto é servido pela raiz da API (fatia C: GET /:codigo).
-    url_encurtada: `${ambiente.urlBase}/${url.codigo}`,
+    url_encurtada: linkUrlEncurtada(url.codigo),
     qtd_acessos: url.qtdAcessos,
     dt_criacao: url.dtCriacao.toISOString(),
   }));
@@ -45,7 +48,7 @@ function gerarCodigoAleatorio(tamanho = 10): string {
   return randomBytes(tamanho).toString("base64url").slice(0, tamanho);
 }
 
-export async function criarUrlEncurtada(dados: CriarUrlEncurtada, usuarioId?: string) {
+export async function criarUrlEncurtada(dados: CriarUrlEncurtada, usuarioId: string) {
   let codigo: string;
 
   if (dados.alias) {
@@ -61,15 +64,15 @@ export async function criarUrlEncurtada(dados: CriarUrlEncurtada, usuarioId?: st
   }
 
 
-  const urlEncurtada = `${ambiente.urlBase}/${codigo}`;// montando a url encurtada com o codigo gerado
+  const urlEncurtada = linkUrlEncurtada(codigo);
 
-  const qrcode = await QRCode.toDataURL(urlEncurtada); // gerando o qrcode da url encurtada
+  const qrcode = await QRCode.toDataURL(urlEncurtada); 
 
-  const urlCriada = await salvarUrlEncurtada({ // salvando a url encurtada no banco de dados
+  const urlCriada = await salvarUrlEncurtada({ 
     codigo,
     urlOriginal: dados.url_original,
-    usuarioId: usuarioId ?? null,
+    usuarioId,
   });
 
-  return { ...urlCriada, qrcode, urlEncurtada }; // retornando a url encurtada com o qrcode gerado
+  return { ...urlCriada, qrcode, urlEncurtada }; 
 }

@@ -31,13 +31,13 @@ export function buscarUrlPorCodigo(codigo: string) {
 export function salvarUrlEncurtada(dados: {
   codigo: string;
   urlOriginal: string;
-  usuarioId?: string | null;
+  usuarioId: string;
 }) {
   return prisma.urlEncurtada.create({
     data: {
       codigo: dados.codigo,
       urlOriginal: dados.urlOriginal,
-      usuarioId: dados.usuarioId ?? null,
+      usuarioId: dados.usuarioId,
     },
   });
 }
