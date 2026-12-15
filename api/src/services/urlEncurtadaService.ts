@@ -1,9 +1,7 @@
-import { incrementarAcessos, findUrlOriginalByCodigo, findByCodigo, excluirUrl } from "../repositories/urlEncurtadaRepository.js";
-import { buscaUsuarioPeloId } from "../repositories/userRepository.js"
+import { incrementarAcessos, findUrlOriginalByCodigo, excluirUrl } from "../repositories/urlEncurtadaRepository.js";
 import { ErroDeDominio, NaoEncontrado } from "../errors/DomainError.js"
 import { UrlEncurtada } from "@prisma/client";
-import { UsuarioPublico } from "../types/user.js";
-
+import { buscarUrlPorCodigo } from "../repositories/urlRepository.js";
 export async function urlEncurtadaService(codigo: string): Promise<string> {
     const urlOriginal: string | null = await findUrlOriginalByCodigo(codigo);
 
@@ -16,12 +14,11 @@ export async function urlEncurtadaService(codigo: string): Promise<string> {
 }
 
 export async function excluirUrlService(usuarioId: string, codigoUrl: string): Promise<void> {
-  const usuario: UsuarioPublico | null = await buscaUsuarioPeloId(usuarioId);
-  const url: UrlEncurtada | null = await findByCodigo(codigoUrl);  
+  const url: UrlEncurtada | null = await buscarUrlPorCodigo(codigoUrl);  
   if (url === null){
     throw new NaoEncontrado("URL não encontrada");
   }
-  if (usuario?.id !== url?.usuarioId){
+  if (url.usuarioId !== usuarioId){
     throw new ErroDeDominio("Você não tem permissão para excluir esta URL", 403)
   }
   await excluirUrl(url.codigo);
