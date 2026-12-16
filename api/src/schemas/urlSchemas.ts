@@ -3,6 +3,13 @@ import { z } from "zod";
 
 const protocolos = ["http:", "https:"] ;
 
+const aliasEsquema = z
+  .string()
+  .trim()
+  .min(3, "alias muito curto")
+  .max(30, "alias muito longo")
+  .regex(/^[a-z0-9-]+$/, "alias só pode ter letras minúsculas, números e hífen");
+
 
 export const criarUrlEncurtadaEsquema = z.object({
   url_original: z
@@ -16,13 +23,11 @@ export const criarUrlEncurtadaEsquema = z.object({
   
   
   
-  alias: z
-    .string()
-    .trim()
-    .min(3, "alias muito curto")
-    .max(30, "alias muito longo")
-    .regex(/^[a-z0-9-]+$/, "alias só pode ter letras minúsculas, números e hífen")
-    .optional(),
+  alias: aliasEsquema.optional()
+});
+
+export const verificarAliasEsquema = z.object({
+  alias: aliasEsquema
 });
 
 export type CriarUrlEncurtada = z.infer<typeof criarUrlEncurtadaEsquema>;
