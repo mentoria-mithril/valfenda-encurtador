@@ -1,6 +1,7 @@
 import { ambiente } from "../env.js";
 import { ErroDeDominio } from "../errors/DomainError.js";
 import { listarPorUsuario } from "../repositories/shortUrlRepository.js";
+import { buscarUrlPorCodigo } from "../repositories/urlRepository.js";
 
 export type ItemDoHistorico = {
   codigo: string;
@@ -24,4 +25,10 @@ export async function listarHistorico(usuarioId: string | undefined): Promise<It
     qtd_acessos: url.qtdAcessos,
     dt_criacao: url.dtCriacao.toISOString(),
   }));
+}
+
+export async function verificarDisponibilidadeAliasService(alias: string) {
+  const url = await buscarUrlPorCodigo(alias);
+
+  return !url;
 }

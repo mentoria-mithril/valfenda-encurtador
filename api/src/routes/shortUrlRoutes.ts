@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { obterHistorico } from "../controllers/shortUrlController.js";
+import { obterHistorico, verificarDisponibilidadeAlias } from "../controllers/shortUrlController.js";
 import { criarUrl } from "../controllers/urlController.js"; 
 import { autenticar } from "../middlewares/authenticate.js";
 
@@ -10,3 +10,5 @@ urlEncurtadaRotas.get("/", autenticar, obterHistorico);
 
 // Fatia B — encurtar. Público: não usa `autenticar`.
 urlEncurtadaRotas.post("/", criarUrl);
+
+urlEncurtadaRotas.get("/alias/:alias", verificarDisponibilidadeAlias);
