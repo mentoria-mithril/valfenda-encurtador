@@ -13,3 +13,7 @@ export function listarHistorico() {
     method: "GET"
   });
 }
+
+export function removerUrl(codigo: string) {
+  return pedir<void>(`/urls-encurtadas/${codigo}`, { method: "DELETE" });
+}
