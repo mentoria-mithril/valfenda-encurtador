@@ -5,6 +5,7 @@ import { RotaProtegida } from "./components/RotaProtegida";
 import { RotaPublica } from "./components/RotaPublica";
 import { Home } from "./pages/Home";
 import { HistoryPage } from "./pages/HistoryPage.js";
+import { MinhaConta } from "./pages/MinhaConta"
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
         <Route element={<RotaProtegida />}>
           <Route path="/" element={<Home />} />
           <Route path="/historico" element={<HistoryPage />} />
+          <Route path="/minha-conta" element={<MinhaConta />}/>
         </Route>
       </Routes>
     </BrowserRouter>

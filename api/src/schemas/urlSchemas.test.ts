@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { criarUrlEncurtadaEsquema } from "./urlSchemas.js";
+import { criarUrlEncurtadaEsquema } from "./urlEncurtadaSchemas.js";
 
 describe("Validação do schema de criação de URL encurtada", () => {
     it("Aceita uma URL HTTPS válida", () => {

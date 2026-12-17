@@ -15,6 +15,6 @@ export async function buscaUsuarioPeloEmail(email: string): Promise<UsuarioCompl
 export async function buscaUsuarioPeloId(id: string): Promise<UsuarioPublico | null> {
   return await prisma.usuario.findUnique({
     where: { id: id },
-    omit: { senha: true, dtAtualizacao: true, dtCriacao: true },
+    omit: { senha: true, dtAtualizacao: true },
   });
 }
