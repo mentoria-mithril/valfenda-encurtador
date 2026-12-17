@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Alert, Container, Stack } from "@mui/material";
+import { Alert, Container, IconButton, Stack, Tooltip } from "@mui/material";
+import AccountCircleRoundedIcon from "@mui/icons-material/AccountCircleRounded";
+import { Link } from "react-router-dom";
 import { UrlForm } from "../components/UrlForm";
 import { encurtarUrl, verificarAliasDisponivel } from "../services/url";
 
@@ -57,6 +59,16 @@ export function Home() {
 
   return (
     <Container maxWidth="lg" sx={{ py: 6 }}>
+      <Tooltip title="Minha conta">
+        <IconButton
+          component={Link}
+          to="/minha-conta"
+          aria-label="Minha conta"
+          sx={{ position: "absolute", top: 16, right: 16 }}
+        >
+          <AccountCircleRoundedIcon fontSize="large" />
+        </IconButton>
+      </Tooltip>
       <Stack spacing={3}>
         <UrlForm
           urlOriginal={urlOriginal}
