@@ -1,18 +1,30 @@
-import { Alert, Stack, Typography } from "@mui/material";
+import { Alert, Stack, Typography, } from "@mui/material";
 import { useEffect, useState } from "react";
 import { ShortUrlItem } from "../components/ShortUrlItem.js";
-import { listarHistorico, type ItemDoHistorico } from "../services/shortUrlHistory.js";
+import { ModalExcluirUrl } from "../components/ModalExcluirUrl.js";
+import { listarHistorico, removerUrl, type ItemDoHistorico } from "../services/shortUrlHistory.js";
 
 // Fatia D — histórico das URLs de quem está logado.
 export function HistoryPage() {
   const [urls, setUrls] = useState<ItemDoHistorico[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const [urlParaExcluir, setUrlParaExcluir] = useState<ItemDoHistorico | null>(null);
 
   useEffect(() => {
     listarHistorico()
       .then(setUrls)
       .catch((e: Error) => setErro(e.message));
   }, []);
+
+  async function aoRemover(codigo: string){
+    try{
+      setErro(null);
+      await removerUrl(codigo)
+      setUrls((urlAnteriores) => urlAnteriores ? urlAnteriores.filter((item) => item.codigo !== codigo) : null)
+    } catch (e){
+      setErro((e as Error).message)
+    }
+  }
 
   return (
     <Stack spacing={2}>
@@ -26,7 +38,19 @@ export function HistoryPage() {
         <Alert severity="info">Você ainda não encurtou nenhuma URL.</Alert>
       )}
 
-      {urls?.map((url) => <ShortUrlItem key={url.codigo} url={url} />)}
+      {urls?.map((url) => <ShortUrlItem key={url.codigo} url={url} aoRemover={() => setUrlParaExcluir(url)} />)}
+      <ModalExcluirUrl 
+        aberto={urlParaExcluir !== null}
+        url={urlParaExcluir?.url_encurtada}
+        aoCancelar={() => setUrlParaExcluir(null)}
+        aoConfirmar={ () => {
+          if (urlParaExcluir){
+            aoRemover(urlParaExcluir.codigo);   
+            setUrlParaExcluir(null);
+          }
+        }
+      }
+      />
     </Stack>
   );
 }
