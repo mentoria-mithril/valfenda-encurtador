@@ -10,9 +10,13 @@ export const criarUrlEncurtadaEsquema = z.object({
   .trim()
   .max(2222, "url muito longa")
   .url("precisa ser uma URL válida")
-  .refine(
-    (valor) => protocolos.includes(new URL(valor).protocol)
-    , "precisa ser uma URL com protocolo http ou https") ,
+  .refine((valor) => {
+    try {
+      return protocolos.includes(new URL(valor).protocol);
+    } catch {
+      return false;
+    }
+  }, "precisa ser uma URL com protocolo http ou https"),
   
   
   
