@@ -50,7 +50,6 @@ export function ShortUrlItem({ url }: { url: ItemDoHistorico }) {
           <LinkSeguro href={url.url_original} />
           <Button onClick={() => handleCopiar(url.url_original)}>
             <CopyAll />
-            Copiar
           </Button>
         </Campo>
 
@@ -58,7 +57,6 @@ export function ShortUrlItem({ url }: { url: ItemDoHistorico }) {
           <LinkSeguro href={url.url_encurtada} />
           <Button onClick={() => handleCopiar(url.url_encurtada)}>
             <CopyAll />
-            Copiar
           </Button>
         </Campo>
 
